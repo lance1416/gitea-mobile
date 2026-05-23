@@ -8,8 +8,13 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "api:fetch": "curl -fsSL https://gitea.com/swagger.v1.json -o openapi/gitea.swagger.json",
+    "api:convert": "swagger2openapi openapi/gitea.swagger.json -o openapi/gitea.openapi.json",
+    "api:generate": "openapi-ts",
+    "api": "pnpm api:fetch && pnpm api:convert && pnpm api:generate",
     "lint": "expo lint",
     "prepare": "node .husky/install.mjs",
+    "postinstall": "pnpm api",
     "knip": "knip"
   },
   "lint-staged": {
